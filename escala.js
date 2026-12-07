@@ -1,7 +1,7 @@
 /* ============================
    URL DO APPS SCRIPT (cole a sua)
 ============================ */
-const API_URL = "15hRF6DaoiwcsenavmlLtG0LXHEMooy96Zv1Ai9eMLoucG8Yhw6IdJtXE";
+const API_URL = "https://script.google.com/macros/s/AKfycbyCgD0RcagkUMehxAH8cAQjWeRv_AmTYPcyRzgozuVlMKV25nFqSBDLGPIKXPL_h1LKMA/exec";
 
 /* Configuração usada se ainda não houver nada salvo */
 const CONFIG_PADRAO = {
