@@ -1,0 +1,18 @@
+.link-admin { display: block; margin-top: 15px; color: #2e7d32; }
+.mes-nav button { width: auto; padding: 8px 14px; }
+.dia-hoje { border: 2px solid #2e7d32; font-weight: bold; }
+
+.card.admin { max-width: 600px; text-align: left; }
+.admin label { display: block; margin-top: 6px; }
+.admin select, .admin input { border: 1px solid #ccc; }
+.dica { font-size: 14px; opacity: .75; }
+
+.linha-admin {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  padding: 6px; border-bottom: 1px solid #ddd;
+}
+.linha-admin span { width: 85px; font-size: 14px; }
+.linha-admin select { width: auto; padding: 6px; margin: 0; font-size: 14px; }
+.linha-admin button { width: auto; padding: 4px 10px; margin: 0; font-size: 14px; }
+.linha-admin.alterado { background: #fff3cd; }
+body.dark .linha-admin.alterado { background: #5c4a00; }

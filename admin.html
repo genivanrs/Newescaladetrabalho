@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Escala</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="card admin">
+  <h1>⚙️ Administração</h1>
+
+  <h3>Motoristas</h3>
+  <input id="nome0" oninput="atualizarNomes()">
+  <input id="nome1" oninput="atualizarNomes()">
+  <input id="nome2" oninput="atualizarNomes()">
+
+  <h3>Escala base</h3>
+  <p class="dica">Escolha uma data que seja o <b>1º dia</b> de um bloco de 3 dias e informe quem estava em cada turno nesse dia.</p>
+  <input type="date" id="dataInicio" onchange="lerBase()">
+  <label>☀️ Dia</label>   <select id="baseDia"   onchange="lerBase()"></select>
+  <label>🌙 Noite</label> <select id="baseNoite" onchange="lerBase()"></select>
+  <label>💤 Folga</label> <select id="baseFolga" onchange="lerBase()"></select>
+
+  <h3>Ajustes por dia</h3>
+  <p class="dica">Altere o Dia/Noite de qualquer data (trocas, faltas...). Os dias alterados ficam destacados.</p>
+  <div class="mes-nav">
+    <button onclick="mudarMes(-1)">◀</button>
+    <span id="mesAdmin"></span>
+    <button onclick="mudarMes(1)">▶</button>
+  </div>
+  <div id="listaAdmin"></div>
+
+  <h3>Salvar</h3>
+  <input type="password" id="senhaAdmin" placeholder="Senha de admin">
+  <button onclick="salvar()">💾 Salvar alterações</button>
+  <p id="status"></p>
+
+  <a href="index.html">← Voltar</a>
+</div>
+
+<script src="escala.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

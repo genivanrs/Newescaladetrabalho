@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Escala de Motoristas</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="login" class="card">
+  <div class="logo"><img src="carreta.png" alt="Carreta"></div>
+  <h1>Escala de Motoristas</h1>
+
+  <select id="motorista">
+    <option value="">Carregando...</option>
+  </select>
+
+  <div class="senha-box">
+    <input type="password" id="senha" placeholder="Senha">
+    <span id="verSenha">👁️</span>
+  </div>
+
+  <button onclick="login()">Entrar</button>
+
+  <div class="hoje">
+    <strong>Hoje</strong><br>
+    ☀️ Dia: <span id="hojeDia">---</span><br>
+    🌙 Noite: <span id="hojeNoite">---</span>
+  </div>
+
+  <a class="link-admin" href="admin.html">⚙️ Admin</a>
+</div>
+
+<div id="escala" class="hidden">
+  <header>
+    <h2 id="titulo"></h2>
+    <div class="acoes">
+      <button onclick="toggleModo()">🌗</button>
+      <button onclick="baixarPDF()">⬇️</button>
+      <button onclick="logout()">🚪</button>
+    </div>
+  </header>
+
+  <div class="mes-nav">
+    <button onclick="mudarMes(-1)">◀</button>
+    <span id="mes"></span>
+    <button onclick="mudarMes(1)">▶</button>
+  </div>
+
+  <div id="lista" class="lista"></div>
+</div>
+
+<script src="escala.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
