@@ -1,72 +1,60 @@
-/* =========================
-   Tema e estilos gerais
-========================= */
 :root {
-  color-scheme: light;
-  --cor-fundo: #f3f6fa;
-  --cor-superficie: #ffffff;
-  --cor-texto: #1e293b;
-  --cor-secundaria: #64748b;
-  --cor-borda: #dbe3ed;
-  --cor-primaria: #176b52;
-  --cor-primaria-hover: #11543f;
-  --cor-destaque: #e9f5ef;
-  --cor-aviso: #fff6d8;
-  --sombra: 0 10px 30px rgba(15, 23, 42, 0.08);
-  --raio: 16px;
+  --fundo: #f1f5f4;
+  --cartao: #ffffff;
+  --texto: #20312c;
+  --secundario: #64736d;
+  --borda: #dce5e1;
+  --verde: #16734f;
+  --verde-hover: #105c3f;
+  --destaque: #e9f5ee;
+  --aviso: #fff4d6;
+  --sombra: 0 12px 35px rgba(26, 55, 43, 0.1);
 }
 
 * {
   box-sizing: border-box;
 }
 
+html {
+  min-width: 320px;
+  width: 100%;
+}
+
 body {
   min-height: 100vh;
   margin: 0;
-  padding: 32px 16px;
-  background:
-    radial-gradient(circle at top left, rgba(23, 107, 82, 0.08), transparent 32rem),
-    var(--cor-fundo);
-  color: var(--cor-texto);
-  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  line-height: 1.5;
+  padding: 28px 16px;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  overflow-x: hidden;
 }
 
 .hidden {
   display: none !important;
 }
 
-h1,
-h2,
-h3 {
-  margin: 0 0 12px;
-  line-height: 1.2;
-  letter-spacing: -0.025em;
+/* Carreta: limita o tamanho e impede que saia da tela ou do cartão */
+img[src*="carreta"] {
+  position: static !important;
+  display: block;
+  width: min(100%, 390px) !important;
+  max-width: calc(100vw - 40px) !important;
+  height: auto !important;
+  max-height: 190px;
+  object-fit: contain;
+  margin: 0 auto 18px !important;
+  transform: none !important;
 }
 
-p {
-  color: var(--cor-secundaria);
-}
-
-a {
-  color: var(--cor-primaria);
-  text-underline-offset: 3px;
-}
-
-a:hover {
-  color: var(--cor-primaria-hover);
-}
-
-/* =========================
-   Cartões e conteúdo
-========================= */
+/* Cartões */
 .card {
-  width: min(100%, 520px);
-  margin: 0 auto 20px;
-  padding: 28px;
-  background: var(--cor-superficie);
-  border: 1px solid rgba(219, 227, 237, 0.85);
-  border-radius: var(--raio);
+  width: min(100%, 460px);
+  margin: 20px auto;
+  padding: 24px;
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: 16px;
   box-shadow: var(--sombra);
 }
 
@@ -76,18 +64,21 @@ a:hover {
   text-align: left;
 }
 
-#titulo {
-  margin-bottom: 20px;
+h1,
+h2,
+h3 {
+  margin: 0 0 14px;
+  line-height: 1.25;
 }
 
-/* =========================
-   Campos e formulários
-========================= */
+p {
+  color: var(--secundario);
+}
+
+/* Campos */
 label {
   display: block;
-  margin: 14px 0 6px;
-  color: var(--cor-texto);
-  font-size: 0.92rem;
+  margin: 12px 0 5px;
   font-weight: 600;
 }
 
@@ -95,58 +86,44 @@ input,
 select {
   width: 100%;
   min-height: 44px;
-  padding: 10px 12px;
-  color: var(--cor-texto);
-  background: var(--cor-superficie);
-  border: 1px solid var(--cor-borda);
-  border-radius: 10px;
+  padding: 9px 12px;
+  color: var(--texto);
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-radius: 9px;
   font: inherit;
-  transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 
 input:focus,
 select:focus {
-  border-color: var(--cor-primaria);
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(23, 107, 82, 0.14);
+  border-color: var(--verde);
+  outline: 3px solid rgba(22, 115, 79, 0.14);
 }
 
-.admin select,
-.admin input {
-  border: 1px solid var(--cor-borda);
-}
-
-/* =========================
-   Botões
-========================= */
+/* Botões */
 button {
   min-height: 42px;
-  padding: 10px 16px;
+  padding: 9px 16px;
   color: #fff;
-  background: var(--cor-primaria);
+  background: var(--verde);
   border: 0;
-  border-radius: 10px;
+  border-radius: 9px;
   font: inherit;
   font-weight: 650;
   cursor: pointer;
-  transition: background 160ms ease, transform 160ms ease, box-shadow 160ms ease;
 }
 
 button:hover {
-  background: var(--cor-primaria-hover);
-  box-shadow: 0 5px 14px rgba(23, 107, 82, 0.18);
-}
-
-button:active {
-  transform: translateY(1px);
+  background: var(--verde-hover);
 }
 
 button:focus-visible,
 a:focus-visible {
-  outline: 3px solid rgba(23, 107, 82, 0.35);
-  outline-offset: 3px;
+  outline: 3px solid rgba(22, 115, 79, 0.35);
+  outline-offset: 2px;
 }
 
+/* Navegação dos meses */
 .mes-nav {
   display: flex;
   align-items: center;
@@ -157,22 +134,17 @@ a:focus-visible {
 
 .mes-nav button {
   width: auto;
-  min-width: 44px;
   padding: 8px 14px;
 }
 
 #mes,
 #mesAdmin {
-  color: var(--cor-texto);
-  font-size: 1.1rem;
-  font-weight: 700;
   text-align: center;
+  font-weight: 700;
   text-transform: capitalize;
 }
 
-/* =========================
-   Escala do motorista
-========================= */
+/* Escala do motorista */
 #lista {
   display: grid;
   gap: 8px;
@@ -180,38 +152,30 @@ a:focus-visible {
 }
 
 .dia {
-  padding: 12px 14px;
-  background: #f8fafc;
-  border: 1px solid var(--cor-borda);
-  border-radius: 10px;
-  font-size: 0.95rem;
+  padding: 11px 13px;
+  background: #f8faf9;
+  border: 1px solid var(--borda);
+  border-radius: 9px;
 }
 
 .dia-hoje {
-  background: var(--cor-destaque);
-  border: 2px solid var(--cor-primaria);
+  background: var(--destaque);
+  border: 2px solid var(--verde);
   font-weight: 700;
 }
 
-/* =========================
-   Administração
-========================= */
-.admin label {
-  margin-top: 10px;
-}
-
+/* Administração */
 .dica {
-  margin: 6px 0 14px;
-  color: var(--cor-secundaria);
-  font-size: 0.9rem;
+  color: var(--secundario);
+  font-size: 0.92rem;
 }
 
 #listaAdmin {
-  overflow: hidden;
   margin-top: 16px;
-  background: var(--cor-superficie);
-  border: 1px solid var(--cor-borda);
-  border-radius: 12px;
+  overflow: hidden;
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
 }
 
 .linha-admin {
@@ -219,8 +183,8 @@ a:focus-visible {
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
-  padding: 10px 12px;
-  border-bottom: 1px solid var(--cor-borda);
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--borda);
 }
 
 .linha-admin:last-child {
@@ -228,50 +192,38 @@ a:focus-visible {
 }
 
 .linha-admin span {
-  width: 105px;
-  color: var(--cor-secundaria);
-  font-size: 0.88rem;
-  font-weight: 600;
+  width: 100px;
+  color: var(--secundario);
+  font-size: 0.9rem;
 }
 
 .linha-admin select {
   width: auto;
-  min-width: 125px;
+  min-width: 120px;
   min-height: 38px;
-  margin: 0;
-  padding: 6px 9px;
+  padding: 6px 8px;
   font-size: 0.9rem;
 }
 
 .linha-admin small {
   margin-left: auto;
-  color: var(--cor-secundaria);
-  font-size: 0.82rem;
+  color: var(--secundario);
 }
 
 .linha-admin button {
   width: auto;
   min-height: 34px;
-  margin: 0;
   padding: 4px 10px;
-  color: var(--cor-texto);
-  background: #e8edf3;
-  font-size: 0.88rem;
-}
-
-.linha-admin button:hover {
-  background: #d9e1ea;
-  box-shadow: none;
 }
 
 .linha-admin.alterado {
-  background: var(--cor-aviso);
+  background: var(--aviso);
 }
 
 .link-admin {
   display: inline-block;
   margin-top: 16px;
-  color: var(--cor-primaria);
+  color: var(--verde);
   font-weight: 600;
   text-decoration: none;
 }
@@ -280,69 +232,28 @@ a:focus-visible {
   text-decoration: underline;
 }
 
-#status {
-  margin-top: 12px;
-  color: var(--cor-secundaria);
-  font-weight: 600;
-}
-
-/* =========================
-   Modo escuro
-========================= */
-body.dark {
-  color-scheme: dark;
-  --cor-fundo: #101820;
-  --cor-superficie: #1b2732;
-  --cor-texto: #e5edf5;
-  --cor-secundaria: #a7b5c4;
-  --cor-borda: #344454;
-  --cor-primaria: #52b788;
-  --cor-primaria-hover: #409b70;
-  --cor-destaque: #193d31;
-  --cor-aviso: #453b1c;
-  --sombra: 0 10px 30px rgba(0, 0, 0, 0.22);
-}
-
-body.dark {
-  background:
-    radial-gradient(circle at top left, rgba(82, 183, 136, 0.08), transparent 32rem),
-    var(--cor-fundo);
-}
-
-body.dark .dia {
-  background: #202e3a;
-}
-
-body.dark .dia-hoje {
-  background: var(--cor-destaque);
-}
-
-body.dark .linha-admin button {
-  color: var(--cor-texto);
-  background: #344454;
-}
-
-body.dark .linha-admin button:hover {
-  background: #405366;
-}
-
-/* =========================
-   Telas menores
-========================= */
+/* Celulares */
 @media (max-width: 600px) {
   body {
-    padding: 18px 12px;
+    padding: 12px;
   }
 
   .card,
   .card.admin {
-    padding: 20px 16px;
-    border-radius: 14px;
+    width: 100%;
+    margin: 8px auto;
+    padding: 18px 15px;
+    border-radius: 13px;
+  }
+
+  img[src*="carreta"] {
+    max-height: 130px;
+    margin-bottom: 12px !important;
   }
 
   .linha-admin {
-    gap: 7px;
-    padding: 10px 8px;
+    gap: 6px;
+    padding: 9px 7px;
   }
 
   .linha-admin span {
@@ -350,17 +261,39 @@ body.dark .linha-admin button:hover {
   }
 
   .linha-admin select {
-    flex: 1 1 120px;
+    flex: 1 1 110px;
     min-width: 0;
   }
 
   .linha-admin small {
-    flex: 1 1 auto;
     margin-left: 0;
   }
+}
 
-  .dia {
-    padding: 11px 12px;
-    font-size: 0.9rem;
-  }
+/* Modo escuro */
+body.dark {
+  --fundo: #15201b;
+  --cartao: #202d27;
+  --texto: #edf5f0;
+  --secundario: #b2c0b8;
+  --borda: #3a4a41;
+  --verde: #40a878;
+  --verde-hover: #329267;
+  --destaque: #203e30;
+  --aviso: #443d25;
+  --sombra: 0 12px 35px rgba(0, 0, 0, 0.22);
+}
+
+body.dark input,
+body.dark select {
+  color: var(--texto);
+  background: #26362e;
+}
+
+body.dark .dia {
+  background: #26362e;
+}
+
+body.dark .dia-hoje {
+  background: var(--destaque);
 }
