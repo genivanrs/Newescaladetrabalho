@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14251d">
+  <title>Blocos — Escala de Motoristas</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --fundo: #14251d;
+      --cartao: #20352a;
+      --borda: #3d5949;
+      --texto: #f2f8f3;
+      --verde: #37a36c;
+      --verde-hover: #2d8b5b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 16px;
+      background: var(--fundo);
+      color: var(--texto);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      text-align: center;
+    }
+
+    .jogo {
+      width: min(100%, 420px);
+      margin: 0 auto;
+    }
+
+    header {
+      margin: 4px 0 12px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+
+    .subtitulo {
+      margin: 4px 0 12px;
+      color: #bdcfc3;
+      font-size: 0.9rem;
+    }
+
+    .placar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 0 0 12px;
+    }
+
+    .placar div {
+      min-width: 95px;
+      padding: 8px 12px;
+      background: var(--cartao);
+      border: 1px solid var(--borda);
+      border-radius: 10px;
+    }
+
+    .placar span {
+      display: block;
+      color: #bdcfc3;
+      font-size: 0.75rem;
+    }
+
+    .placar strong {
+      font-size: 1.1rem;
+    }
+
+    canvas {
+      display: block;
+      width: min(48vw, 220px);
+      height: auto;
+      margin: 0 auto;
+      background: #0c1510;
+      border: 2px solid var(--borda);
+      border-radius: 8px;
+      touch-action: none;
+    }
+
+    .acoes {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    button {
+      min-height: 48px;
+      padding: 10px 16px;
+      color: white;
+      background: var(--verde);
+      border: 0;
+      border-radius: 10px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    button:active {
+      background: var(--verde-hover);
+      transform: scale(0.97);
+    }
+
+    .controles {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(54px, 66px));
+      justify-content: center;
+      gap: 8px;
+      margin: 10px auto 8px;
+    }
+
+    .controles button {
+      min-height: 54px;
+      padding: 8px;
+      font-size: 1.35rem;
+      user-select: none;
+      touch-action: none;
+    }
+
+    #btnBaixar {
+      grid-column: 1 / -1;
+      min-height: 44px;
+      font-size: 1rem;
+    }
+
+    .instrucao {
+      margin: 8px 0 16px;
+      color: #bdcfc3;
+      font-size: 0.82rem;
+    }
+
+    .voltar {
+      display: inline-block;
+      margin: 4px 0 16px;
+      color: #a9e6bf;
+      text-decoration: none;
+    }
+
+    .aviso-computador {
+      display: none;
+    }
+
+    /* Mostra o jogo apenas em telas estreitas, próprias para celular. */
+    @media (min-width: 701px) {
+      .jogo {
+        display: none;
+      }
+
+      .aviso-computador {
+        display: block;
+        max-width: 440px;
+        margin: 15vh auto;
+        padding: 24px;
+        background: var(--cartao);
+        border: 1px solid var(--borda);
+        border-radius: 14px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      body {
+        padding: 10px;
+      }
+
+      canvas {
+        width: min(46vw, 190px);
+      }
+
+      .controles {
+        grid-template-columns: repeat(4, minmax(48px, 58px));
+        gap: 6px;
+      }
+
+      .controles button {
+        min-height: 50px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="jogo">
+    <header>
+      <h1>🎮 Blocos</h1>
+      <p class="subtitulo">Um jogo rápido para passar o tempo</p>
+    </header>
+
+    <section class="placar" aria-label="Placar">
+      <div>
+        <span>Pontos</span>
+        <strong id="pontos">0</strong>
+      </div>
+      <div>
+        <span>Linhas</span>
+        <strong id="linhas">0</strong>
+      </div>
+    </section>
+
+    <canvas id="tabuleiro" width="200" height="400"
+            aria-label="Tabuleiro do jogo de blocos"></canvas>
+
+    <div class="acoes">
+      <button id="btnJogo" type="button">▶ Iniciar</button>
+    </div>
+
+    <section class="controles" aria-label="Controles do jogo">
+      <button id="btnGirar" type="button" aria-label="Girar peça">↻</button>
+      <button id="btnEsquerda" type="button" aria-label="Mover para esquerda">←</button>
+      <button id="btnBaixarSuave" type="button" aria-label="Descer peça">↓</button>
+      <button id="btnDireita" type="button" aria-label="Mover para direita">→</button>
+      <button id="btnBaixar" type="button">⤓ Descer rápido</button>
+    </section>
+
+    <p class="instrucao">
+      Use os botões para mover e girar as peças. Complete linhas para marcar pontos.
+    </p>
+
+    <a class="voltar" href="index.html">← Voltar à escala</a>
+  </main>
+
+  <section class="aviso-computador">
+    <h1>Este jogo é para celular</h1>
+    <p>Abra esta página pelo celular para jogar.</p>
+    <a class="voltar" href="index.html">← Voltar à escala</a>
+  </section>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById("tabuleiro");
+      const ctx = canvas.getContext("2d");
+      const TAM = 20;
+      const COLUNAS = 10;
+      const LINHAS = 20;
+
+      const cores = {
+        I: "#42d9e8",
+        O: "#f5d547",
+        T: "#bb79f2",
+        S: "#59d878",
+        Z: "#f05c62",
+        J: "#5685f5",
+        L: "#f49b43"
+      };
+
+      const formas = [
+        { tipo: "I", matriz: [[1, 1, 1, 1]] },
+        { tipo: "O", matriz: [[1, 1], [1, 1]] },
+        { tipo: "T", matriz: [[0, 1, 0], [1, 1, 1]] },
+        { tipo: "S", matriz: [[0, 1, 1], [1, 1, 0]] },
+        { tipo: "Z", matriz: [[1, 1, 0], [0, 1, 1]] },
+        { tipo: "J", matriz: [[1, 0, 0], [1, 1, 1]] },
+        { tipo: "L", matriz: [[0, 0, 1], [1, 1, 1]] }
+      ];
+
+      let tabuleiro;
+      let peca;
+      let pontos = 0;
+      let totalLinhas = 0;
+      let ativo = false;
+      let terminou = false;
+      let ultimoTempo = 0;
+      let acumulado = 0;
+
+      const botaoJogo = document.getElementById("btnJogo");
+
+      function novoTabuleiro() {
+        return Array.from({ length: LINHAS }, () =>
+          Array(COLUNAS).fill(null)
+        );
+      }
+
+      function criarPeca() {
+        const forma = formas[Math.floor(Math.random() * formas.length)];
+        return {
+          tipo: forma.tipo,
+          matriz: forma.matriz.map(linha => [...linha]),
+          x: Math.floor((COLUNAS - forma.matriz[0].length) / 2),
+          y: 0
+        };
+      }
+
+      function desenharBloco(x, y, cor) {
+        ctx.fillStyle = cor;
+        ctx.fillRect(x * TAM + 1, y * TAM + 1, TAM - 2, TAM - 2);
+
+        ctx.fillStyle = "rgba(255,255,255,0.18)";
+        ctx.fillRect(x * TAM + 2, y * TAM + 2, TAM - 4, 3);
+      }
+
+      function desenhar() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#0c1510";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.strokeStyle = "rgba(255,255,255,0.055)";
+        ctx.lineWidth = 1;
+
+        for (let x = 0; x <= COLUNAS; x++) {
+          ctx.beginPath();
+          ctx.moveTo(x * TAM, 0);
+          ctx.lineTo(x * TAM, canvas.height);
+          ctx.stroke();
+        }
+
+        for (let y = 0; y <= LINHAS; y++) {
+          ctx.beginPath();
+          ctx.moveTo(0, y * TAM);
+          ctx.lineTo(canvas.width, y * TAM);
+          ctx.stroke();
+        }
+
+        if (tabuleiro) {
+          for (let y = 0; y < LINHAS; y++) {
+            for (let x = 0; x < COLUNAS; x++) {
+              if (tabuleiro[y][x]) {
+                desenharBloco(x, y, tabuleiro[y][x]);
+              }
+            }
+          }
+        }
+
+        if (peca) {
+          peca.matriz.forEach((linha, y) => {
+            linha.forEach((bloco, x) => {
+              if (bloco) {
+                desenharBloco(peca.x + x, peca.y + y, cores[peca.tipo]);
+              }
+            });
+          });
+        }
+
+        if (!ativo) {
+          ctx.fillStyle = "rgba(0, 0, 0, 0.55)";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          ctx.fillStyle = "#ffffff";
+          ctx.textAlign = "center";
+          ctx.font = "bold 16px system-ui";
+
+          const mensagem = terminou ? "Fim de jogo" : "Toque em Iniciar";
+          ctx.fillText(mensagem, canvas.width / 2, canvas.height / 2);
+        }
+      }
+
+      function colide(matriz, x, y) {
+        for (let py = 0; py < matriz.length; py++) {
+          for (let px = 0; px < matriz[py].length; px++) {
+            if (!matriz[py][px]) continue;
+
+            const bx = x + px;
+            const by = y + py;
+
+            if (bx < 0 || bx >= COLUNAS || by >= LINHAS) return true;
+            if (by >= 0 && tabuleiro[by][bx]) return true;
+          }
+        }
+        return false;
+      }
+
+      function girarMatriz(matriz) {
+        return matriz[0].map((_, x) =>
+          matriz.map(linha => linha[x]).reverse()
+        );
+      }
+
+      function girarPeca() {
+        if (!ativo || !peca) return;
+
+        const girada = girarMatriz(peca.matriz);
+        if (!colide(girada, peca.x, peca.y)) {
+          peca.matriz = girada;
+          desenhar();
+        }
+      }
+
+      function travarPeca() {
+        peca.matriz.forEach((linha, y) => {
+          linha.forEach((bloco, x) => {
+            if (bloco) {
+              const bx = peca.x + x;
+              const by = peca.y + y;
+
+              if (by < 0) {
+                terminouJogo();
+                return;
+              }
+
+              tabuleiro[by][bx] = cores[peca.tipo];
+            }
+          });
+        });
+
+        if (terminou) return;
+
+        limparLinhas();
+        peca = criarPeca();
+
+        if (colide(peca.matriz, peca.x, peca.y)) {
+          terminouJogo();
+        }
+      }
+
+      function limparLinhas() {
+        let removidas = 0;
+
+        for (let y = LINHAS - 1; y >= 0; y--) {
+          if (tabuleiro[y].every(Boolean)) {
+            tabuleiro.splice(y, 1);
+            tabuleiro.unshift(Array(COLUNAS).fill(null));
+            removidas++;
+            y++;
+          }
+        }
+
+        if (removidas) {
+          const tabelaPontos = [0, 100, 300, 500, 800];
+          pontos += tabelaPontos[removidas] || removidas * 200;
+          totalLinhas += removidas;
+          document.getElementById("pontos").textContent = pontos;
+          document.getElementById("linhas").textContent = totalLinhas;
+        }
+      }
+
+      function descer() {
+        if (!ativo || !peca) return;
+
+        if (!colide(peca.matriz, peca.x, peca.y + 1)) {
+          peca.y++;
+          pontos++;
+          document.getElementById("pontos").textContent = pontos;
+        } else {
+          travarPeca();
+        }
+
+        desenhar();
+      }
+
+      function descerRapido() {
+        if (!ativo || !peca) return;
+
+        while (!colide(peca.matriz, peca.x, peca.y + 1)) {
+          peca.y++;
+          pontos += 2;
+        }
+
+        document.getElementById("pontos").textContent = pontos;
+        travarPeca();
+        desenhar();
+      }
+
+      function mover(dx) {
+        if (!ativo || !peca) return;
+
+        if (!colide(peca.matriz, peca.x + dx, peca.y)) {
+          peca.x += dx;
+          desenhar();
+        }
+      }
+
+      function terminouJogo() {
+        ativo = false;
+        terminou = true;
+        botaoJogo.textContent = "↻ Jogar de novo";
+        desenhar();
+      }
+
+      function iniciarOuPausar() {
+        if (terminou) {
+          tabuleiro = novoTabuleiro();
+          peca = criarPeca();
+          pontos = 0;
+          totalLinhas = 0;
+          terminou = false;
+          document.getElementById("pontos").textContent = "0";
+          document.getElementById("linhas").textContent = "0";
+        }
+
+        ativo = !ativo;
+        botaoJogo.textContent = ativo ? "⏸ Pausar" : "▶ Continuar";
+        ultimoTempo = 0;
+        acumulado = 0;
+        desenhar();
+      }
+
+      function quadro(tempo) {
+        if (ativo) {
+          if (!ultimoTempo) ultimoTempo = tempo;
+          acumulado += tempo - ultimoTempo;
+          ultimoTempo = tempo;
+
+          const intervalo = Math.max(120, 650 - Math.floor(totalLinhas / 5) * 45);
+
+          if (acumulado >= intervalo) {
+            acumulado = 0;
+
+            if (!colide(peca.matriz, peca.x, peca.y + 1)) {
+              peca.y++;
+            } else {
+              travarPeca();
+            }
+
+            desenhar();
+          }
+        }
+
+        requestAnimationFrame(quadro);
+      }
+
+      function configurarBotaoRepetido(id, acao) {
+        const botao = document.getElementById(id);
+        let repetidor = null;
+
+        const parar = () => {
+          if (repetidor) clearInterval(repetidor);
+          repetidor = null;
+        };
+
+        botao.addEventListener("pointerdown", event => {
+          event.preventDefault();
+          acao();
+          parar();
+          repetidor = setInterval(acao, 115);
+        });
+
+        ["pointerup", "pointerleave", "pointercancel"].forEach(eventName => {
+          botao.addEventListener(eventName, parar);
+        });
+      }
+
+      tabuleiro = novoTabuleiro();
+      peca = criarPeca();
+      desenhar();
+
+      botaoJogo.addEventListener("click", iniciarOuPausar);
+      document.getElementById("btnGirar").addEventListener("click", girarPeca);
+      document.getElementById("btnBaixar").addEventListener("click", descerRapido);
+
+      configurarBotaoRepetido("btnEsquerda", () => mover(-1));
+      configurarBotaoRepetido("btnDireita", () => mover(1));
+      configurarBotaoRepetido("btnBaixarSuave", descer);
+
+      document.addEventListener("keydown", event => {
+        if (["ArrowLeft", "ArrowRight", "ArrowDown", "ArrowUp", " "].includes(event.key)) {
+          event.preventDefault();
+        }
+
+        if (event.key === "ArrowLeft") mover(-1);
+        if (event.key === "ArrowRight") mover(1);
+        if (event.key === "ArrowDown") descer();
+        if (event.key === "ArrowUp") girarPeca();
+        if (event.key === " ") descerRapido();
+      });
+
+      requestAnimationFrame(quadro);
+    })();
+  </script>
+</body>
+</html>
