@@ -1,7 +1,7 @@
-const CACHE_NAME = "escala-motoristas-v2"; // mude o número a cada atualização
+const CACHE_NAME = "escala-motoristas-v4"; // mude o número a cada atualização
 
 const FILES_TO_CACHE = [
-  "./", "./index.html", "./admin.html", "./style.css",
+  "./", "./index.html", "./admin.html", "./jogo.html", "./style.css",
   "./escala.js", "./script.js", "./admin.js",
   "./manifest.json", "./carreta.png", "./icon-192.png", "./icon-512.png"
 ];
